@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextGen OTT Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Auth View -->
+      <div id="authView" class="view glass-card active">
+        <h1>Welcome to <span class="accent-netflix">Next</span>Gen OTT</h1>
+        <p>Enter any username to login/register</p>
+        <div class="input-group">
+          <input type="text" id="usernameInput" placeholder="Username" />
+          <input type="password" id="passwordInput" placeholder="Password" />
+        </div>
+        <button id="loginBtn" class="btn primary-btn">Login / Register</button>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="dashboardView" class="view">
+        <header class="glass-nav">
+          <div class="brand">NextGen OTT</div>
+          <div class="user-info">
+            <span id="welcomeMsg">Welcome, User</span>
+            <span id="roleBadge" class="badge">ROLE</span>
+            <button id="logoutBtn" class="btn outline-btn">Logout</button>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <aside class="sidebar glass-card">
+            <h3>Platforms</h3>
+            <div class="platform-list">
+              <button class="btn platform-btn nfx" data-platform="netflix">Subscribe to Netflix</button>
+              <button class="btn platform-btn prm" data-platform="prime">Subscribe to Prime</button>
+              <button class="btn platform-btn hot" data-platform="hotstar">Subscribe to Hotstar</button>
+            </div>
+            
+            <div class="recommendations">
+              <h3>For You</h3>
+              <p id="recEngineMsg">Sign in to get recommendations!</p>
+            </div>
+          </aside>
+
+          <main class="content-catalog glass-card">
+            <h2>Trending Content</h2>
+            <div id="catalogGrid" class="catalog-grid">
+              <!-- JS Injects Catalog Here -->
+            </div>
+          </main>
+        </div>
+      </div>
+      
+      <!-- Toast Notification -->
+      <div id="toast" class="toast">Message here</div>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

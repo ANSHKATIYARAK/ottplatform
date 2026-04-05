@@ -1,0 +1,110 @@
+:root {
+  --bg-dark: #0f1115;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --netflix-red: #E50914;
+  --prime-blue: #00A8E1;
+  --hotstar-green: #15E100;
+  --premium-gold: #FFD700;
+  --free-gray: #AAAAAA;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: radial-gradient(circle at top right, rgba(229, 9, 20, 0.15), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(0, 168, 225, 0.15), transparent 40%);
+}
+
+#app { width: 100%; max-width: 1200px; padding: 20px; }
+
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Auth View Special Centering */
+#authView { text-align: center; max-width: 400px; margin: 0 auto; }
+#authView h1 { margin-bottom: 20px; }
+.accent-netflix { color: var(--netflix-red); }
+
+.input-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+input {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  outline: none;
+  font-size: 1rem;
+}
+input:focus { border-color: var(--netflix-red); }
+
+.btn {
+  padding: 12px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
+  transition: all 0.2s ease; font-size: 1rem; color: white;
+}
+.btn:hover { transform: translateY(-2px); }
+.primary-btn { background: var(--netflix-red); width: 100%; }
+.primary-btn:hover { background: #ff1c28; box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4); }
+.outline-btn { background: transparent; border: 1px solid var(--glass-border); }
+.outline-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Dashboard Nav */
+.glass-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 30px; background: var(--glass-bg); backdrop-filter: blur(10px);
+  border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--glass-border);
+}
+.brand { font-size: 1.5rem; font-weight: bold; }
+.user-info { display: flex; align-items: center; gap: 15px; }
+
+/* Badges */
+.badge { padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+.badge.premium { background: rgba(255, 215, 0, 0.2); color: var(--premium-gold); border: 1px solid var(--premium-gold); }
+.badge.free { background: rgba(170, 170, 170, 0.2); color: var(--free-gray); border: 1px solid var(--free-gray); }
+
+/* Dashboard Layout */
+.dashboard-content { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+
+.platform-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; margin-bottom: 30px; }
+.platform-btn.nfx { background: linear-gradient(45deg, #E50914, #B20710); }
+.platform-btn.prm { background: linear-gradient(45deg, #00A8E1, #007CBA); }
+.platform-btn.hot { background: linear-gradient(45deg, #15E100, #0E9B00); }
+
+.recommendations p { margin-top: 10px; font-size: 0.9rem; color: var(--text-secondary); background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;}
+
+/* Catalog */
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+.content-item {
+  background: rgba(0,0,0,0.4); padding: 20px; border-radius: 12px; text-align: center;
+  cursor: pointer; transition: 0.3s; border: 1px solid transparent;
+}
+.content-item:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+.content-item h4 { margin-bottom: 10px; }
+.type-badge { font-size: 0.7rem; padding: 3px 6px; border-radius: 4px; background: #333; margin-bottom: 8px; display: inline-block; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: -50px; left: 50%; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8); color: white; padding: 12px 24px; border-radius: 30px;
+  transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4); border: 1px solid var(--glass-border);
+}
+.toast.show { bottom: 30px; z-index: 999; }
